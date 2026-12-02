@@ -1,0 +1,40 @@
+Architectures: amd64 arm64 armhf
+Codename: stable
+Components: main
+Date: Wed, 02 Dec 2026 12:29:15 +0000
+Description: WabiLink packages
+Label: WabiLink
+Origin: WabiLink
+Suite: stable
+MD5Sum:
+ 12fdb9da0ead9c45268cc64377d17c6c              183 Release
+ d6012ef16a6b3b2804ce367b528ad94c             1368 main/binary-amd64/Packages
+ 224315933d01bd9cace103ecca46477f              789 main/binary-amd64/Packages.gz
+ 11b08e84498d64612b50584ff9253a60             1369 main/binary-arm64/Packages
+ 03875643cab5c00a71ad9548c21853ae              791 main/binary-arm64/Packages.gz
+ cdddb4d48f6a352ce63120c43166b18d             1368 main/binary-armhf/Packages
+ f1103bc3186b0f1f69cd94e4a9deb817              788 main/binary-armhf/Packages.gz
+SHA1:
+ 777cb4cf71498f3088dae30c3f835d8fd5879baf              183 Release
+ 5157b570a15aa13f4b1e8c4a6c97fbe3aa3129f2             1368 main/binary-amd64/Packages
+ e4e8ffc00abdd6851add346470e10d5c388b3cb0              789 main/binary-amd64/Packages.gz
+ 3fcd4736d5cb09ba08345aded975cfa64a267e02             1369 main/binary-arm64/Packages
+ 43244590abffc29da67b500d75b8fef47c1b7a25              791 main/binary-arm64/Packages.gz
+ 8a5317bc98377fc8d62a64ac90db591a4ae5871e             1368 main/binary-armhf/Packages
+ aa314008de67b5efb9cfcf319ad73407ef030da4              788 main/binary-armhf/Packages.gz
+SHA256:
+ dfa556e31492d1670df3220663d7a277c67184bc6285e8223c253a33ca6a97ec              183 Release
+ bff60320d350c2aeb944354f2f17c867b7cc8a695de4200bf232f551541e0470             1368 main/binary-amd64/Packages
+ 7687a61b227d40b46d0b436380cf8296b09e008453e663de57230bb4e573f7d9              789 main/binary-amd64/Packages.gz
+ dfc991f688c714beea6242eef4389c9ad82ff8955ea8e59ec15505ecbd235a8d             1369 main/binary-arm64/Packages
+ 1e8d22e422c83cd22cdc64a085e5cef67310ef9b5d10283e8f46f3759ac60263              791 main/binary-arm64/Packages.gz
+ 67bbe9dcd71c15773226d595ac027a5a6da89b58e26677a2a3d2895cacc5acf7             1368 main/binary-armhf/Packages
+ 187570a701983b86f2284bc46c522fb287b993333dcc1e0a61a8ebdc9e64c646              788 main/binary-armhf/Packages.gz
+SHA512:
+ afc59cc98b3e7194cc4f6e7c17bbaf1f7329fcc1e5f1c138c814caa26a75369d51834c023b519cc9f07dadb1943bcd4fea819410cf57fd81870a74b410e28111              183 Release
+ 487dadcd955c74fc97ae6a1fd497e21cc1009205084fec68d1b118a4c36e735f1b557e8a6fdbeca573e79e21786be76263d7f0433ebcf4cacaa0e2f6bd82c1bd             1368 main/binary-amd64/Packages
+ 64c5155da2db8ec4032e4ae9a2fef5ecaf1ded960056f0ca5eddeb6d5e6a0e02f5d9ef41364b493b5b3714480cfc2188d8b623bce30b4dded12f5fa3d6feebbf              789 main/binary-amd64/Packages.gz
+ cf771d28727341e9e854268cd8319b222285213c65cb8f74002ef7bad8b2fa3efa8302600fb1821b83def04a424ed0e62a6fc64a2a7cf88f423736d2e58e74a9             1369 main/binary-arm64/Packages
+ 371f50e75e9173c07ba58d1ec8c37496223f00465531467dbdbf3303a8ab87f6f4bc907f753bd2273c35cbd49d0fdbf31e13522156a7e5453b8ba802ac08895d              791 main/binary-arm64/Packages.gz
+ a70359d7244723b8552624ab7421e94c325c0d17f6596649d1e6e42e7f9835c9aa32b6deb328ea947c0795eb99ad007f8d9997de4a620650baf21d90d5c07330             1368 main/binary-armhf/Packages
+ a9d5fcb903cde8b86c194c31d7e3e096ef1859fea7f7632b4595a4757a457f8b12aa3841a53876fce32bc661b4f9a3bfa0a2f7ba36778baff401a9d775ccda96              788 main/binary-armhf/Packages.gz

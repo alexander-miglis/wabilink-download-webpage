@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<title>WabiLink Pricing</title>
+<meta name="description" content="WabiLink's plans: Free for one server and a small team, paid per person for teams, with what is never paid for.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script src="assets/mesh.js" defer></script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://www.wabione.com/"><img class="logo" src="assets/logo.svg" alt="WabiOne" width="160" height="26"></a>
+    <a class="product" href="./">WabiLink</a>
+    <nav aria-label="Main">
+      <a href="pricing.html" aria-current="page">Pricing</a>
+      <a class="wide" href="compare.html">Compare</a>
+      <a class="wide" href="security.html">Security</a>
+      <a href="start.html">Get started</a>
+      <a class="wide" href="server-commands.html">Server commands</a>
+      <a class="signin" href="https://app.wabione.com/">Sign in</a>
+      <a class="pill" href="./#get">Download</a>
+    </nav>
+  </div>
+</header>
+
+<div class="doc-hero">
+  <div class="wrap">
+    <p class="product-badge"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span>WabiLink plans</p>
+    <h1>Free to start. <em>Per person when a team grows.</em></h1>
+    <p class="lead">Files, terminals, the desktop, databases, Kubernetes and tunnels are free on every plan. A team pays for more people, more servers and the controls it needs for AI agents.</p>
+    <ul class="toc">
+      <li><a href="#plans">Plans</a></li>
+      <li><a href="#never-paid">Never paid</a></li>
+      <li><a href="#limits">At the limit</a></li>
+      <li><a href="#faq">Questions</a></li>
+    </ul>
+  </div>
+</div>
+
+<section class="ref" id="plans">
+  <div class="wrap">
+    <h2>The plans</h2>
+    <p class="sub">Start free, with no account and no licence. Pay per person when a team needs more.</p>
+    <noscript><p>This page draws the plans from <a href="plans.json">plans.json</a>, the one file WabiLink's plans,
+      limits and prices are kept in. With scripts off, read it there.</p></noscript>
+    <div class="features" id="plan-cards">
+      <div class="feature" id="free"></div>
+      <div class="feature" id="team"></div>
+      <div class="feature" id="business"></div>
+    </div>
+    <p class="sub" id="plan-note"></p>
+  </div>
+</section>
+
+<section class="ref" id="never-paid">
+  <div class="wrap">
+    <h2>Never paid for</h2>
+    <p class="sub">What people try WabiLink for is free on every plan, with no time limit.</p>
+    <ul id="never-paid"></ul>
+  </div>
+</section>
+
+<section class="ref" id="limits">
+  <div class="wrap">
+    <h2>At the limit, and when a licence ends</h2>
+    <ul>
+      <li><strong>Nothing is cut off.</strong> Over a limit, sessions that are open stay open, and every account that exists still logs in.</li>
+      <li><strong>Nothing is deleted or hidden.</strong> People, shares, rules, labels, runbooks and recordings stay as they are, readable and working.</li>
+      <li><strong>Only new use past the limit is refused,</strong> with a plain reason, what the next plan adds, its price and a link here: a person added past the plan's people, or a paid feature's new rule or label on a plan without it.</li>
+      <li><strong>A licence that ends</strong> keeps everything as licensed for <span id="grace-days">its</span> days of grace, then the server is held to Free's limits - again, nothing is removed.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ref" id="faq">
+  <div class="wrap">
+    <h2>Questions buyers ask</h2>
+    <h3>Does my server need the internet to keep working?</h3>
+    <p>No. A licence is a small signed file the server checks itself, with WabiLink's public key built into it. Checking it calls nothing home; a check that cannot reach WabiOne never turns anything off.</p>
+    <h3>Where do I buy?</h3>
+    <p>In WabiOne, where your organization lives: <a id="buy-link" href="https://app.wabione.com/billing/plans">WabiOne billing</a>. The licence comes to the servers WabiOne manages by itself, and can be downloaded for servers it does not.</p>
+    <h3>What about VAT and invoices?</h3>
+    <p>Payment is taken by a merchant of record, which charges and pays the VAT or sales tax of your country and issues the invoice.</p>
+    <h3>Can I cancel?</h3>
+    <p>Yes, in WabiOne, at any time. The plan runs to the end of the period paid for; then the licence's days of grace; then Free's limits, with nothing deleted.</p>
+    <h3>How are people counted?</h3>
+    <p>A server counts its own enabled accounts. On servers WabiOne manages, WabiOne counts your organization's people. Disabling an account frees its place.</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="https://www.wabione.com/"><img class="logo" src="assets/logo.svg" alt="WabiOne" width="160" height="26"></a>
+      <p>Tools for people who run their own machines and teams.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <div>
+        <p class="footer-title">WabiLink</p>
+        <ul>
+          <li><a href="./#get">Download</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="start.html">Get started</a></li>
+          <li><a href="server-commands.html">Server commands</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-title">Deciding</p>
+        <ul>
+          <li><a href="compare.html">Compare</a></li>
+          <li><a href="security.html">Security</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-title">Get started</p>
+        <ul>
+          <li><a href="https://www.wabione.com/signup">Create your account</a></li>
+          <li><a href="https://app.wabione.com/">Sign in</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>&copy; 2026 WabiOne &middot; WabiLink: the app for Windows, macOS and Linux &middot; server for Windows, macOS, Linux and Raspberry Pi.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function money(n) { return Number(n) === Math.floor(n) ? String(n) : Number(n).toFixed(2); }
+  function cap(n, one, many) { return n === 0 ? 'As many ' + many + ' as you buy' : 'Up to ' + n + ' ' + (n === 1 ? one : many); }
+  fetch('plans.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (file) {
+    var names = {};
+    (file.features || []).forEach(function (f) { names[f.id] = f; });
+    (file.plans || []).forEach(function (plan) {
+      var card = document.getElementById(plan.id);
+      if (!card) return;
+      var price = plan.price && plan.price.perPersonMonth != null
+        ? esc(file.currency) + ' ' + money(plan.price.perPersonMonth) + ' a person a month'
+          + (plan.price.perPersonMonthYearly != null && plan.price.perPersonMonthYearly !== plan.price.perPersonMonth
+            ? ' &middot; ' + money(plan.price.perPersonMonthYearly) + ' paid yearly' : '')
+        : 'Free';
+      var features = plan.features.length === 0 ? '<li>Everything a single administrator needs</li>'
+        : plan.features.map(function (id) { var f = names[id] || { name: id, what: '' }; return '<li><strong>' + esc(f.name) + '</strong> &mdash; ' + esc(f.what) + '</li>'; }).join('');
+      card.innerHTML = '<span class="who">' + price + '</span><h3>' + esc(plan.name) + '</h3><p>' + esc(plan.summary) + '</p><ul>'
+        + '<li>' + cap(plan.people, 'person', 'people') + '</li><li>' + cap(plan.servers, 'server', 'servers') + '</li>' + features + '</ul>'
+        + (plan.price ? '<p><a class="button primary" href="' + esc(file.buyUrl) + '?plan=' + encodeURIComponent(plan.id) + '">Buy ' + esc(plan.name) + '</a></p>'
+          : '<p><a class="button ghost" href="start-install.html">Install a server</a></p>');
+    });
+    document.getElementById('never-paid').innerHTML = (file.neverPaid || []).map(function (t) { return '<li>' + esc(t.name) + '</li>'; }).join('');
+    document.getElementById('grace-days').textContent = String(file.graceDays);
+    document.getElementById('buy-link').href = file.buyUrl;
+    if (file.proposal) document.getElementById('plan-note').textContent = 'These prices and limits are placeholders while the plans are decided.';
+  }).catch(function () {
+    document.getElementById('plan-note').innerHTML = 'The plans could not be read: see <a href="plans.json">plans.json</a>.';
+  });
+})();
+</script>
+</body>
+</html>

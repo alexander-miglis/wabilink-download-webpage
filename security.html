@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<title>WabiLink Security</title>
+<meta name="description" content="How WabiLink protects your data, what its audits found and fixed, where data goes, and how to report a vulnerability.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script src="assets/mesh.js" defer></script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://www.wabione.com/"><img class="logo" src="assets/logo.svg" alt="WabiOne" width="160" height="26"></a>
+    <a class="product" href="./">WabiLink</a>
+    <nav aria-label="Main">
+      <a href="pricing.html">Pricing</a>
+      <a class="wide" href="compare.html">Compare</a>
+      <a class="wide" href="security.html" aria-current="page">Security</a>
+      <a href="start.html">Get started</a>
+      <a class="wide" href="server-commands.html">Server commands</a>
+      <a class="signin" href="https://app.wabione.com/">Sign in</a>
+      <a class="pill" href="./#get">Download</a>
+    </nav>
+  </div>
+</header>
+
+<div class="doc-hero">
+  <div class="wrap">
+    <p class="product-badge"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span>WabiLink security</p>
+    <h1>What a security team asks, <em>answered here.</em></h1>
+    <p class="lead">How WabiLink protects data, what independent reading of its code found and what was fixed, where data goes, and how to report a vulnerability.</p>
+    <ul class="toc">
+      <li><a href="#protect">Protection</a></li>
+      <li><a href="#audits">Audits</a></li>
+      <li><a href="#data">Where data goes</a></li>
+      <li><a href="#report">Report a vulnerability</a></li>
+    </ul>
+  </div>
+</div>
+
+<section class="ref" id="protect">
+  <div class="wrap">
+    <h2>How your data is protected</h2>
+    <ul>
+      <li><strong>Your server, your data.</strong> Files, databases and desktops stay on the machine you run the server on. Nothing passes through WabiLink's or WabiOne's infrastructure unless you register the server with WabiOne, or route through a rendezvous.</li>
+      <li><strong>Encrypted, authenticated connections.</strong> A signed handshake with ephemeral key exchange (forward secrecy), then authenticated encryption for every byte.</li>
+      <li><strong>The server's identity is checked.</strong> Each server has a key; the app shows its fingerprint at the first connection and refuses a server whose identity changed. The first-run setup link carries the fingerprint, so the app checks it for you.</li>
+      <li><strong>Passwords</strong> are hashed with PBKDF2 (600,000 iterations); unknown accounts take as long to refuse as wrong passwords. Database passwords never leave the server.</li>
+      <li><strong>Rights per person and per tool</strong>: shares, terminals, the desktop, databases and Kubernetes are each given, never assumed. Device trust can hold logins to approved devices; just-in-time access gives rights for a while and takes them back.</li>
+      <li><strong>The machine's own protections</strong> - the desktop's consent, privileged terminals, shares in system folders - are kept where only root or an administrator of the machine can change them, not the server's administrators.</li>
+      <li><strong>AI agents</strong> act under rules you set: read only by default, a person asked before commands run, approvals by a teammate, data labels agents may not take out, every call recorded.</li>
+      <li><strong>Updates</strong> install only releases signed with WabiLink's release key (fingerprint <code>2C9F 6909 A29F C1FE 2F95 7F7F ACBA 8605 5D3E BAD2</code>), and never an older one.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ref" id="audits">
+  <div class="wrap">
+    <h2>What the audits found, and what was fixed</h2>
+    <p>Two technical audits read the whole code base in November 2026 (26 and 27 November), area by area, each finding traced in the code. They found the cryptography, transport, file-system boundaries and database grants sound. The serious findings were missing gates around powerful features and tests that ran with too much access to the developer's own machine. Among what was fixed since:</p>
+    <ul>
+      <li>AI agents' commands: read only by default, a person asked first, hidden and disguised characters marked or refused, sudo off by default - in the app and in the command-line client.</li>
+      <li>A temporary (just-in-time or break-glass) administrator can no longer make their power permanent; the last administrator cannot be removed over the network.</li>
+      <li>A root-run recursive delete that a symbolic-link race could redirect now goes through a held, link-safe delete.</li>
+      <li>The test suite runs its test servers on the developer machine's own addresses, with a home folder of their own. The few that test reaching a server over the network (localreachtest, nattest and vouchtest) put their file ports on every address on purpose, with a password made for each run, no shell, and their admin ports on the machine alone; the first-run tool runs its server in rootless containers, on a network of their own with no way out.</li>
+      <li>An unseen server identity is refused unless the person trusts it. On macOS the key to saved passwords is in the Keychain, and kept from the other programs you run only where WabiLink is installed with <code>sudo</code> (<code>sudo bash install-macos.sh client</code>): then only its key guard, a small signed program no other program of yours can change, can read it, and WabiLink never asks the Keychain about it: a Keychain question about WabiLink there is another program's, to deny. Installed any other way, as on Linux and Windows, any program you run could copy WabiLink and read your saved passwords.</li>
+      <li>The Kubernetes chart's cluster manager is off by default.</li>
+    </ul>
+    <p>Still by design: on macOS the server runs as root, which the system requires for what it does there. Where a finding was accepted rather than fixed, the documentation says so.</p>
+  </div>
+</section>
+
+<section class="ref" id="data">
+  <div class="wrap">
+    <h2>Where data goes</h2>
+    <ul>
+      <li><strong>Not registered with WabiOne:</strong> between your apps and your server, and once a day from the server to WabiLink's package site, <code>wabilink-download.wabione.com</code>, to see whether a newer release is out: the site sees the server's address and its version, nothing more. With auto-update, on by default, the server installs a newer release between 03:00 and 05:00. <code>config set auto-update no</code> stops the installing, not the daily look; a firewall rule for that address stops both.</li>
+      <li><strong>Registered with WabiOne:</strong> WabiOne holds your organization's people and settings for the servers it manages, and the activity those servers report to it. Passwords and other secrets stay on the server.</li>
+      <li><strong>Setup counts (opt-in):</strong> asked once at the first run, off unless you say yes. If yes, the server sends an anonymous count when it reaches each first step - the step, the version and the system. No names, files, commands, host names or ids are in it. WabiOne sees the address it comes from, as any request on the internet shows one, and is to drop it at once, keeping no address with a count. <code>config set usage-counts no</code> stops it.</li>
+      <li><strong>This site</strong> uses no cookies and no third-party trackers.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ref" id="report">
+  <div class="wrap">
+    <h2>Reporting a vulnerability</h2>
+    <!-- security@wabilink.com is a placeholder address until the owner sets the real one. -->
+    <p>Write to <a href="mailto:security@wabilink.com">security@wabilink.com</a> with what you found and how to reproduce it. We acknowledge every report, keep you told while we fix it, and credit you if you want. Please give us a reasonable time to fix it before you publish.</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="https://www.wabione.com/"><img class="logo" src="assets/logo.svg" alt="WabiOne" width="160" height="26"></a>
+      <p>Tools for people who run their own machines and teams.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <div>
+        <p class="footer-title">WabiLink</p>
+        <ul>
+          <li><a href="./#get">Download</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="start.html">Get started</a></li>
+          <li><a href="server-commands.html">Server commands</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-title">Deciding</p>
+        <ul>
+          <li><a href="compare.html">Compare</a></li>
+          <li><a href="security.html">Security</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-title">Get started</p>
+        <ul>
+          <li><a href="https://www.wabione.com/signup">Create your account</a></li>
+          <li><a href="https://app.wabione.com/">Sign in</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>&copy; 2026 WabiOne &middot; WabiLink: the app for Windows, macOS and Linux &middot; server for Windows, macOS, Linux and Raspberry Pi.</p>
+  </div>
+</footer>
+
+</body>
+</html>

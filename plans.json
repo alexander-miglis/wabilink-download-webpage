@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "note": "WabiLink's plans, their limits, prices and paid features: the one place for them. The site's pricing page, the server, the app and wabilink-license all read this file (the programs have it built in, so a change reaches them with the next build). Every value marked proposal is a placeholder the owner has not decided yet (docs/archive/self-serve-progress.md, Decisions).",
+  "proposal": true,
+  "currency": "EUR",
+  "pricingUrl": "https://wabilink-download.wabione.com/pricing.html",
+  "buyUrl": "https://app.wabione.com/billing/plans",
+  "graceDays": 14,
+  "features": [
+    { "id": "approve-by", "name": "Approve-by rules", "what": "A teammate approves an AI agent's call before it runs." },
+    { "id": "runbook-preapproval", "name": "Pre-approved runbooks", "what": "Runbook steps an administrator approved run without asking each time." },
+    { "id": "data-labels", "name": "Data labels", "what": "Folders, databases and clusters labelled so AI agents keep away from them." },
+    { "id": "fleet", "name": "Fleet tools", "what": "An AI agent checks every server at once: which need attention, and what happened overnight." },
+    { "id": "wabione-servers", "name": "Many servers in WabiOne", "what": "WabiOne's console manages all of your organization's servers together." },
+    { "id": "sso-scim", "name": "SSO and SCIM", "what": "People sign in with your identity provider, and arrive and leave with it." },
+    { "id": "long-history", "name": "Longer history", "what": "Activity and recordings kept longer than Free's 30 days." },
+    { "id": "support", "name": "Support", "what": "Help from the people who make WabiLink, by email, within a working day." }
+  ],
+  "neverPaid": [
+    { "id": "files", "name": "Files" },
+    { "id": "terminals", "name": "Terminals" },
+    { "id": "desktop", "name": "Remote desktop" },
+    { "id": "databases", "name": "Databases" },
+    { "id": "kubernetes", "name": "Kubernetes" },
+    { "id": "tunnels", "name": "Tunnels" }
+  ],
+  "plans": [
+    {
+      "id": "free",
+      "name": "Free",
+      "summary": "One server and a small team, with no account and no licence.",
+      "people": 3,
+      "servers": 1,
+      "historyDays": 30,
+      "features": [],
+      "price": null
+    },
+    {
+      "id": "team",
+      "name": "Team",
+      "summary": "A team's servers, with AI agents kept to the team's rules.",
+      "people": 50,
+      "servers": 10,
+      "historyDays": 90,
+      "features": ["approve-by", "runbook-preapproval", "data-labels", "fleet", "wabione-servers", "long-history"],
+      "price": { "perPersonMonth": 4, "perPersonMonthYearly": 3.5 }
+    },
+    {
+      "id": "business",
+      "name": "Business",
+      "summary": "Every server of a company, signed in with its own identity provider, with support.",
+      "people": 0,
+      "servers": 0,
+      "historyDays": 365,
+      "features": ["approve-by", "runbook-preapproval", "data-labels", "fleet", "wabione-servers", "long-history", "sso-scim", "support"],
+      "price": { "perPersonMonth": 9, "perPersonMonthYearly": 7.5 }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# published 2026-12-02T12:29:15Z
+# wabilink release list v1
+bf8d3f64903f9d433d54d2e74e05549df823de01d121b6287e1aafacf50f00df  wabilink-client-1.1.36-linux-arm64.tar.gz
+e05f067e5192bcd3c3910d554983dbbfcc62c9ed8182a1761adf436ae85e42b6  wabilink-client-1.1.36-linux-x64.tar.gz
+d95519dceeb142d2006f788c817d9645c35359e0bf6cd7bfe1125efe8de47a3c  wabilink-server-1.1.36-linux-aarch64.tar.gz
+cdbb014461cef0779dfec531a5ab4381f8b276b54ca05a444adb2141dbf6a376  wabilink-server-1.1.36-linux-armv7l.tar.gz
+b2699789aa3b5056422a952be0eb9f03487af3a81871361722771a3407f65c98  wabilink-server-1.1.36-linux-x86_64.tar.gz
+bdbc3ead58480c183f903be15d0436deca80494daefb2b501f0b132f0f385fd7  wabilink-admin-1.1.36-windows-arm64.zip
+038827c214a2a88650147c7659e5555e8063ccd178bae01dff1df0f089ca670e  wabilink-admin-1.1.36-windows-x64.zip
+352f0ceb5061eea66e3668021553c5c1d4a8e8fed67c5a27b6c37a9a800e8c98  wabilink-client-1.1.36-windows-arm64.zip
+492c258fd0f68a6fdcc1f5b40729b448593c6115508219c7e61c8847d05d8cda  wabilink-client-1.1.36-windows-x64.zip
+f8cde7baef08c9102d8db619838432c89ef53b1e50b3eef7a61f28d2085dbf96  wabilink-server-1.1.36-windows-arm64.zip
+5dae6f9425a9c8c2cb665de6d7d2fb64548cdcfb50099468e5f917107f83b718  wabilink-server-1.1.36-windows-x64.zip
+4359d407708326a0bcacb7778e31219f91dfd0172ff273c252f5c1933415b9ca  wabilink-setup-1.1.36-windows.exe
+fc5cdac4879e430f2f888f1b2230d5ca2c95d2cbd92094cb06d5c76f95ded4b5  install.sh

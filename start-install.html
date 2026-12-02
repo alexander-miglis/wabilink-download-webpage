@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<title>Install a WabiLink server</title>
+<meta name="description" content="Install a WabiLink server on Linux, macOS or Windows, and make its first administrator from the app.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script src="assets/mesh.js" defer></script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://www.wabione.com/"><img class="logo" src="assets/logo.svg" alt="WabiOne" width="160" height="26"></a>
+    <a class="product" href="./">WabiLink</a>
+    <nav aria-label="Main">
+      <a href="pricing.html">Pricing</a>
+      <a class="wide" href="compare.html">Compare</a>
+      <a class="wide" href="security.html">Security</a>
+      <a href="start.html" aria-current="page">Get started</a>
+      <a class="wide" href="server-commands.html">Server commands</a>
+      <a class="signin" href="https://app.wabione.com/">Sign in</a>
+      <a class="pill" href="./#get">Download</a>
+    </nav>
+  </div>
+</header>
+
+<div class="doc-hero">
+  <div class="wrap">
+    <p class="product-badge"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span>Getting started</p>
+    <h1>Install a server</h1>
+    <p class="lead">From download to a file opened on your new server, with nothing to type on the server after the installer.</p>
+    <ul class="toc">
+      <li><a href="#linux">Linux</a></li>
+      <li><a href="#macos">macOS</a></li>
+      <li><a href="#windows">Windows</a></li>
+    </ul>
+  </div>
+</div>
+
+<section class="ref" id="linux">
+  <div class="wrap">
+    <h2>On Linux</h2>
+    <ol>
+      <li>On the server, download and run the installer:
+        <pre><code>curl -fsSLO https://wabilink-download.wabione.com/install.sh
+sudo sh install.sh</code></pre></li>
+      <li>It installs the server, starts it, and prints a <strong>setup link</strong> and the server's <strong>fingerprint</strong>. The link works once, for an hour.</li>
+      <li>Install the WabiLink app on your computer (<a href="./#get">Download</a>), open it, and choose <strong>I installed one</strong>.</li>
+      <li>Paste the link. Check that the fingerprint the app shows is the one the server printed.</li>
+      <li>Choose your name and password: you are the server's first administrator, and its card is in the app. Open it, and your files are there.</li>
+    </ol>
+    <p class="sub">At the first run you are asked once whether to send anonymous setup counts; the answer is no unless you say yes (<a href="security.html#data">what is sent</a>).</p>
+  </div>
+</section>
+
+<section class="ref" id="macos">
+  <div class="wrap">
+    <h2>On macOS</h2>
+    <pre><code>curl -fsSLO https://wabilink-download.wabione.com/install-macos.sh
+sudo bash install-macos.sh</code></pre>
+    <p>It prints the same setup link and fingerprint; then as above, in the app.</p>
+  </div>
+</section>
+
+<section class="ref" id="windows">
+  <div class="wrap">
+    <h2>On Windows</h2>
+    <p>Run <strong>WabiLink Setup</strong> (<a href="./#get">Download</a>). Its last page makes the first administrator and a first share, and shows the fingerprint the app will show.</p>
+  </div>
+</section>
+
+<section class="ref" id="more">
+  <div class="wrap">
+    <h2>More</h2>
+    <p>No link at hand? On the server, <code>sudo wabilink-server setup-code</code> prints a new one, or <code>sudo wabilink-server setup</code> makes the administrator there. Everything else: <a href="server-commands.html#service">the service</a> and <a href="server-commands.html#basics">before you start</a>.</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="https://www.wabione.com/"><img class="logo" src="assets/logo.svg" alt="WabiOne" width="160" height="26"></a>
+      <p>Tools for people who run their own machines and teams.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <div>
+        <p class="footer-title">WabiLink</p>
+        <ul>
+          <li><a href="./#get">Download</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="start.html">Get started</a></li>
+          <li><a href="server-commands.html">Server commands</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-title">Deciding</p>
+        <ul>
+          <li><a href="compare.html">Compare</a></li>
+          <li><a href="security.html">Security</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-title">Get started</p>
+        <ul>
+          <li><a href="https://www.wabione.com/signup">Create your account</a></li>
+          <li><a href="https://app.wabione.com/">Sign in</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>&copy; 2026 WabiOne &middot; WabiLink: the app for Windows, macOS and Linux &middot; server for Windows, macOS, Linux and Raspberry Pi.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<title>Give an AI agent safe access</title>
+<meta name="description" content="Let Claude Code work on your WabiLink servers under rules you set.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script src="assets/mesh.js" defer></script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://www.wabione.com/"><img class="logo" src="assets/logo.svg" alt="WabiOne" width="160" height="26"></a>
+    <a class="product" href="./">WabiLink</a>
+    <nav aria-label="Main">
+      <a href="pricing.html">Pricing</a>
+      <a class="wide" href="compare.html">Compare</a>
+      <a class="wide" href="security.html">Security</a>
+      <a href="start.html" aria-current="page">Get started</a>
+      <a class="wide" href="server-commands.html">Server commands</a>
+      <a class="signin" href="https://app.wabione.com/">Sign in</a>
+      <a class="pill" href="./#get">Download</a>
+    </nav>
+  </div>
+</header>
+
+<div class="doc-hero">
+  <div class="wrap">
+    <p class="product-badge"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span>Getting started</p>
+    <h1>Give an AI agent safe access</h1>
+    <p class="lead">Claude Code on your servers, as you, under your rules, with every call recorded.</p>
+  </div>
+</div>
+
+<section class="ref" id="app">
+  <div class="wrap">
+    <h2>In the app</h2>
+    <ol>
+      <li>In the WabiLink app, choose <strong>AI agents</strong> and turn the endpoint on.</li>
+      <li>Connect Claude Code to it:
+        <pre><code>claude mcp add --scope user --transport stdio wabilink -- wabilink mcp --app</code></pre></li>
+      <li>The agent now works on the servers connected in the app, as you, under your rules.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="ref" id="rules">
+  <div class="wrap">
+    <h2>Your rules</h2>
+    <ul>
+      <li><strong>Read only</strong> is the default: the agent can look, not change.</li>
+      <li><strong>Ask me first</strong>: every command is shown to you whole before it runs.</li>
+      <li><strong>Rules</strong> per server and tool: <em>allow</em>, <em>ask</em>, <em>deny</em> - and, on Team, <em>approve by</em> a teammate.</li>
+      <li>Every call is recorded; the agent view shows what it does as it does it.</li>
+    </ul>
+    <p class="sub">Approvals, pre-approved runbooks, data labels and fleet tools are part of the paid plans (<a href="pricing.html#team">Team</a>).</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="https://www.wabione.com/"><img class="logo" src="assets/logo.svg" alt="WabiOne" width="160" height="26"></a>
+      <p>Tools for people who run their own machines and teams.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <div>
+        <p class="footer-title">WabiLink</p>
+        <ul>
+          <li><a href="./#get">Download</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="start.html">Get started</a></li>
+          <li><a href="server-commands.html">Server commands</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-title">Deciding</p>
+        <ul>
+          <li><a href="compare.html">Compare</a></li>
+          <li><a href="security.html">Security</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-title">Get started</p>
+        <ul>
+          <li><a href="https://www.wabione.com/signup">Create your account</a></li>
+          <li><a href="https://app.wabione.com/">Sign in</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>&copy; 2026 WabiOne &middot; WabiLink: the app for Windows, macOS and Linux &middot; server for Windows, macOS, Linux and Raspberry Pi.</p>
+  </div>
+</footer>
+
+</body>
+</html>
